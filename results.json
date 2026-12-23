@@ -1,35 +1,11 @@
 {
   "seed": 67,
-  "generator": "numpy.random.default_rng / PCG64",
-  "random_order": "A, B, C left group, C right group, shuffle C, bootstrap versicolor",
-  "versions": {
-    "python": "3.13.3",
-    "numpy": "2.5.5",
-    "pandas": "3.1.2",
-    "scikit-learn": "1.10.0"
-  },
-  "iris_shape": [
-    150,
-    5
-  ],
   "iris_dtypes": {
     "sepal_length": "float64",
     "sepal_width": "float64",
     "petal_length": "float64",
     "petal_width": "float64",
     "species": "str"
-  },
-  "iris_missing": {
-    "sepal_length": 0,
-    "sepal_width": 0,
-    "petal_length": 0,
-    "petal_width": 0,
-    "species": 0
-  },
-  "species_counts": {
-    "setosa": 50,
-    "versicolor": 50,
-    "virginica": 50
   },
   "synthetic": {
     "A": {
@@ -68,6 +44,11 @@
       "range": 6.9286991599793515,
       "iqr": 4.031525107653494
     }
+  },
+  "near_zero": {
+    "A": 375,
+    "B": 152,
+    "C": 2
   },
   "iris": {
     "sepal_length": {
@@ -119,6 +100,22 @@
       "iqr": 1.5
     }
   },
+  "A_sorted_first": [
+    -3.001385442320322,
+    -2.9067255335780557,
+    -2.8689840944272897,
+    -2.6917105479925207,
+    -2.6867661976576587
+  ],
+  "A_sorted_last": [
+    2.5503194921096863,
+    2.586721007837546,
+    2.6420575705600315,
+    2.8189626828577596,
+    3.0925882192099516
+  ],
+  "largest_synthetic_std": "C",
+  "largest_iris_iqr": "petal_length",
   "petal_by_species": {
     "setosa": {
       "n": 50,
@@ -157,55 +154,6 @@
       "iqr": 0.7750000000000004
     }
   },
-  "A_sorted_first": [
-    -3.001385442320322,
-    -2.9067255335780557,
-    -2.8689840944272897,
-    -2.6917105479925207,
-    -2.6867661976576587
-  ],
-  "A_sorted_last": [
-    2.5503194921096863,
-    2.586721007837546,
-    2.6420575705600315,
-    2.8189626828577596,
-    3.0925882192099516
-  ],
-  "largest_synthetic_std": "C",
-  "largest_iris_iqr": "petal_length",
-  "correlation": {
-    "sepal_length": {
-      "sepal_length": 1.0,
-      "sepal_width": -0.11756978413300091,
-      "petal_length": 0.8717537758865838,
-      "petal_width": 0.8179411262715759
-    },
-    "sepal_width": {
-      "sepal_length": -0.11756978413300091,
-      "sepal_width": 1.0,
-      "petal_length": -0.4284401043305387,
-      "petal_width": -0.36612593253643755
-    },
-    "petal_length": {
-      "sepal_length": 0.8717537758865838,
-      "sepal_width": -0.4284401043305387,
-      "petal_length": 1.0,
-      "petal_width": 0.9628654314027961
-    },
-    "petal_width": {
-      "sepal_length": 0.8179411262715759,
-      "sepal_width": -0.36612593253643755,
-      "petal_length": 0.9628654314027961,
-      "petal_width": 1.0
-    }
-  },
-  "strongest_pair": {
-    "features": [
-      "petal_length",
-      "petal_width"
-    ],
-    "r": 0.9628654314027961
-  },
   "petal_le4": {
     "setosa": {
       "count": 50,
@@ -240,52 +188,40 @@
       "at": 0.5
     }
   },
-  "boxplots": {
-    "setosa": {
-      "q25": 1.4,
-      "median": 1.5,
-      "q75": 1.5750000000000002,
-      "iqr": 0.17500000000000027,
-      "lower_fence": 1.1374999999999995,
-      "upper_fence": 1.8375000000000006,
-      "lower_whisker": 1.2,
-      "upper_whisker": 1.7,
-      "outliers": [
-        1.0,
-        1.1,
-        1.9,
-        1.9
-      ]
+  "correlation": {
+    "sepal_length": {
+      "sepal_length": 1.0,
+      "sepal_width": -0.11756978413300091,
+      "petal_length": 0.8717537758865838,
+      "petal_width": 0.8179411262715759
     },
-    "versicolor": {
-      "q25": 4.0,
-      "median": 4.35,
-      "q75": 4.6,
-      "iqr": 0.5999999999999996,
-      "lower_fence": 3.1000000000000005,
-      "upper_fence": 5.499999999999999,
-      "lower_whisker": 3.3,
-      "upper_whisker": 5.1,
-      "outliers": [
-        3.0
-      ]
+    "sepal_width": {
+      "sepal_length": -0.11756978413300091,
+      "sepal_width": 1.0,
+      "petal_length": -0.4284401043305387,
+      "petal_width": -0.36612593253643755
     },
-    "virginica": {
-      "q25": 5.1,
-      "median": 5.55,
-      "q75": 5.875,
-      "iqr": 0.7750000000000004,
-      "lower_fence": 3.937499999999999,
-      "upper_fence": 7.0375000000000005,
-      "lower_whisker": 4.5,
-      "upper_whisker": 6.9,
-      "outliers": []
+    "petal_length": {
+      "sepal_length": 0.8717537758865838,
+      "sepal_width": -0.4284401043305387,
+      "petal_length": 1.0,
+      "petal_width": 0.9628654314027961
+    },
+    "petal_width": {
+      "sepal_length": 0.8179411262715759,
+      "sepal_width": -0.36612593253643755,
+      "petal_length": 0.9628654314027961,
+      "petal_width": 1.0
     }
   },
+  "strongest_pair": {
+    "features": [
+      "petal_length",
+      "petal_width"
+    ],
+    "r": 0.9628654314027961
+  },
   "bootstrap": {
-    "species": "versicolor",
-    "n": 50,
-    "repetitions": 1000,
     "original_mean": 4.26,
     "original_median": 4.35,
     "means": {
@@ -311,7 +247,6 @@
       "q75": 4.4,
       "range": 0.5499999999999998,
       "iqr": 0.15000000000000036
-    },
-    "std_ratio_median_to_mean": 1.644499245369881
+    }
   }
 }
